@@ -1,0 +1,7 @@
+# Example folders file for batch installation
+# Lines starting with # are ignored
+# One directory path per line
+
+C:\Users\gianm\repositories\MyProject1
+C:\Users\gianm\repositories\MyProject2
+/home/user/project3
