@@ -30,7 +30,7 @@ def install_to_directory(source_dir: Path, target_dir: Path, verbose: bool = Tru
     total_files = 0
     
     # Install commands
-    commands_source = source_dir / ".claude" / "commands"
+    commands_source = source_dir / "claude" / "commands"
     if commands_source.exists():
         command_files = list(commands_source.rglob("*.md"))
         if command_files:
@@ -64,7 +64,7 @@ def install_to_directory(source_dir: Path, target_dir: Path, verbose: bool = Tru
                     print(f"    + commands/{rel_path}")
     
     # Install agents
-    agents_source = source_dir / ".claude" / "agents"
+    agents_source = source_dir / "claude" / "agents"
     if agents_source.exists():
         agent_files = list(agents_source.glob("*.md"))
         if agent_files:
@@ -145,9 +145,9 @@ Folders file format (folders.txt):
     print("=" * 50)
     
     # Check source directory exists
-    claude_source = source_dir / ".claude"
+    claude_source = source_dir / "claude"
     if not claude_source.exists():
-        print(f"[ERROR] .claude directory not found at {claude_source}")
+        print(f"[ERROR] claude directory not found at {claude_source}")
         print("Make sure you're running this script from the CCPlugins repository root.")
         sys.exit(1)
     
@@ -159,7 +159,7 @@ Folders file format (folders.txt):
         print(f"[ERROR] No commands or agents found in {claude_source}")
         sys.exit(1)
     
-    print(f"[SOURCE] Found .claude directory at {claude_source}")
+    print(f"[SOURCE] Found claude directory at {claude_source}")
     if commands_exist:
         cmd_count = len(list((claude_source / "commands").rglob("*.md")))
         print(f"[COMMANDS] {cmd_count} command files available")
