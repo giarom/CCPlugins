@@ -1,0 +1,9 @@
+{
+  "name": "code-quality",
+  "version": "1.0.0",
+  "description": "Code analysis and improvement: refactoring, architecture review, security scanning",
+  "author": {
+    "name": "giarom"
+  },
+  "license": "MIT"
+}

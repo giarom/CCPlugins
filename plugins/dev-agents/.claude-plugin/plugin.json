@@ -1,0 +1,9 @@
+{
+  "name": "dev-agents",
+  "version": "1.0.0",
+  "description": "20 specialized development agents: Python, TypeScript, security, databases, UI, and more",
+  "author": {
+    "name": "giarom"
+  },
+  "license": "MIT"
+}

@@ -1,64 +1,76 @@
-
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code when working with this repository.
 
 ## Repository Overview
 
-CCPlugins is a collection of professional commands for Claude Code CLI that automate repetitive development tasks. The project provides 24+ markdown-based command definitions that extend Claude Code's capabilities through its native command system.
+Radioso Marketplace is a Claude Code plugin marketplace hosted at `github.com/giarom/radioso-marketplace`. It provides 7 category-based plugins with 26+ commands, 20+ agents, and specialized output styles.
 
 ## Architecture
 
-### Project Structure
-- `commands/` - Markdown files defining individual CLI commands (currently deleted on templates branch)
-- `agents/` - Specialized agent definitions for complex analysis tasks (currently deleted on templates branch)
-- `install.py` / `install.sh` - Cross-platform installation scripts
-- `uninstall.py` / `uninstall.sh` - Cross-platform uninstallation scripts
-
-### Command System
-Commands are markdown files installed to `~/.claude/commands/` that:
-- Use first-person conversational language to activate collaborative reasoning
-- Leverage Claude Code's native tools (Grep, Glob, Read, Write, TodoWrite, Task)
-- Include validation phases for complex operations
-- Maintain session state in project folders when needed
-
-## Development Commands
-
-### Installation & Setup
-```bash
-# Install commands (cross-platform)
-python install.py
-
-# Install commands (Unix/Mac)
-./install.sh
-
-# Uninstall commands  
-python uninstall.py
-./uninstall.sh
+### Marketplace Structure
 ```
+radioso-marketplace/
+├── .claude-plugin/
+│   └── marketplace.json          # Marketplace registry
+├── plugins/
+│   ├── dev-commands/             # Development workflow
+│   ├── code-quality/             # Code analysis
+│   ├── code-understanding/       # Code exploration
+│   ├── implementation/           # Building & scaffolding
+│   ├── task-management/          # TODO management
+│   ├── ieee-academic/            # IEEE writing suite
+│   └── dev-agents/               # Specialist agents
+├── docs/                         # Documentation
+└── .github/                      # GitHub templates
+```
+
+### Plugin Structure
+Each plugin follows the standard Claude Code plugin format:
+```
+plugin-name/
+├── .claude-plugin/
+│   └── plugin.json               # Plugin metadata
+├── commands/                     # Slash commands
+├── agents/                       # Agent definitions
+├── output-styles/                # Output style definitions
+└── README.md                     # Plugin documentation
+```
+
+## Development Workflow
 
 ### Testing Changes
-After modifying command files:
-```bash
-python install.py  # Test installation works
-# Open Claude Code CLI and test the command
-```
+After modifying plugin files, users can test locally by:
+1. Installing from local path: `/plugin install ./plugins/plugin-name`
+2. Testing commands in Claude Code CLI
 
-## Key Development Patterns
+### Adding New Commands
+1. Create the command markdown file in the appropriate plugin's `commands/` folder
+2. Follow the YAML frontmatter format:
+   ```yaml
+   ---
+   name: Command Name
+   description: Brief description
+   argument-hint: [optional parameters]
+   ---
+   ```
+3. Update the plugin's README.md
+4. Update marketplace.json version if needed
 
-### Command Design Principles
-1. **Conversational Design**: Use "I'll help..." rather than imperative language
-2. **Framework Agnostic**: Auto-detect tools/frameworks rather than hardcode
-3. **Safety First**: Create git checkpoints before destructive operations
-4. **Native Tools Only**: Use Claude Code's actual capabilities (Grep, Glob, etc.)
-5. **No AI Attribution**: Never add AI signatures to commits or generated content
+### Adding New Plugins
+1. Create plugin directory under `plugins/`
+2. Add `.claude-plugin/plugin.json` with metadata
+3. Add commands, agents, or other plugin components
+4. Add plugin entry to `.claude-plugin/marketplace.json`
+5. Create README.md for the plugin
 
-### Session Persistence
-Complex commands create state folders in project root:
-- `refactor/` - Refactoring plans and progress
-- `implement/` - Implementation tracking
-- `security-scan/` - Vulnerability remediation
-- `scaffold/` - Generated file tracking
+## Key Patterns
+
+### Command Design
+- Use first-person conversational language ("I'll help...")
+- Leverage native Claude Code tools (Grep, Glob, Read, Write, TodoWrite, Task)
+- Include validation phases for complex operations
+- Create git checkpoints before destructive operations
 
 ### Git Safety
 Commands interacting with git include protections against:
@@ -66,22 +78,18 @@ Commands interacting with git include protections against:
 - Modifying git config
 - Adding co-author signatures
 
-## Contributing Workflow
+## Plugin Categories
 
-### Adding New Commands
-1. Create branch: `git checkout -b add/command-name`
-2. Add command file to `commands/` directory
-3. Test with `python install.py`
-4. Update README.md command table
-5. Submit PR to main branch
+| Plugin | Purpose |
+|--------|---------|
+| dev-commands | Git workflow, testing, formatting |
+| code-quality | Refactoring, security, architecture |
+| code-understanding | Documentation, code exploration |
+| implementation | Scaffolding, feature building |
+| task-management | TODOs, GitHub issues |
+| ieee-academic | Academic writing for IEEE publications |
+| dev-agents | 20 specialized development agents |
 
-### Command Quality Requirements
-- Saves 5+ minutes of repetitive work
-- Works without configuration
-- Under 100 lines
-- Includes validation phase for complex operations
-- No emojis in git-related output
+## Contributing
 
-## Current Branch Status
-
-Currently on `templates` branch with all command and agent files deleted. Main branch contains stable command definitions. Use `git checkout main` to access production commands.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.

@@ -1,0 +1,9 @@
+{
+  "name": "ieee-academic",
+  "version": "1.0.0",
+  "description": "IEEE academic writing suite: abstracts, citations, formatting, reviewer responses",
+  "author": {
+    "name": "giarom"
+  },
+  "license": "MIT"
+}
