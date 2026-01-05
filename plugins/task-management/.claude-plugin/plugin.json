@@ -1,0 +1,9 @@
+{
+  "name": "task-management",
+  "version": "1.0.0",
+  "description": "TODO and issue management: create, find, fix TODOs, convert to GitHub issues",
+  "author": {
+    "name": "giarom"
+  },
+  "license": "MIT"
+}

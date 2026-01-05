@@ -1,0 +1,9 @@
+{
+  "name": "dev-commands",
+  "version": "1.0.0",
+  "description": "Essential development workflow commands: commit, review, test, format, session management",
+  "author": {
+    "name": "giarom"
+  },
+  "license": "MIT"
+}

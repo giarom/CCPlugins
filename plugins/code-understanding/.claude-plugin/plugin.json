@@ -1,0 +1,9 @@
+{
+  "name": "code-understanding",
+  "version": "1.0.0",
+  "description": "Code exploration and documentation: explain code, generate docs, understand projects",
+  "author": {
+    "name": "giarom"
+  },
+  "license": "MIT"
+}

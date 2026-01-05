@@ -1,0 +1,76 @@
+{
+  "name": "radioso-marketplace",
+  "owner": {
+    "name": "giarom",
+    "email": "giarom@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "A curated collection of Claude Code plugins for development workflows, code quality, and IEEE academic writing",
+    "version": "3.0.0"
+  },
+  "plugins": [
+    {
+      "name": "dev-commands",
+      "description": "Essential development workflow commands: commit, review, test, format, session management",
+      "version": "1.0.0",
+      "author": { "name": "giarom" },
+      "source": "./plugins/dev-commands",
+      "category": "developer-tools",
+      "tags": ["git", "workflow", "testing", "formatting"]
+    },
+    {
+      "name": "code-quality",
+      "description": "Code analysis and improvement: refactoring, architecture review, security scanning",
+      "version": "1.0.0",
+      "author": { "name": "giarom" },
+      "source": "./plugins/code-quality",
+      "category": "code-quality",
+      "tags": ["refactoring", "security", "architecture", "analysis"]
+    },
+    {
+      "name": "code-understanding",
+      "description": "Code exploration and documentation: explain code, generate docs, understand projects",
+      "version": "1.0.0",
+      "author": { "name": "giarom" },
+      "source": "./plugins/code-understanding",
+      "category": "documentation",
+      "tags": ["documentation", "exploration", "learning"]
+    },
+    {
+      "name": "implementation",
+      "description": "Building and scaffolding: implement features, scaffold projects, fix imports",
+      "version": "1.0.0",
+      "author": { "name": "giarom" },
+      "source": "./plugins/implementation",
+      "category": "developer-tools",
+      "tags": ["scaffolding", "implementation", "generation"]
+    },
+    {
+      "name": "task-management",
+      "description": "TODO and issue management: create, find, fix TODOs, convert to GitHub issues",
+      "version": "1.0.0",
+      "author": { "name": "giarom" },
+      "source": "./plugins/task-management",
+      "category": "productivity",
+      "tags": ["todos", "issues", "tracking"]
+    },
+    {
+      "name": "ieee-academic",
+      "description": "IEEE academic writing suite: abstracts, citations, formatting, reviewer responses",
+      "version": "1.0.0",
+      "author": { "name": "giarom" },
+      "source": "./plugins/ieee-academic",
+      "category": "writing",
+      "tags": ["ieee", "academic", "research", "latex", "publications"]
+    },
+    {
+      "name": "dev-agents",
+      "description": "20 specialized development agents: Python, TypeScript, security, databases, UI, and more",
+      "version": "1.0.0",
+      "author": { "name": "giarom" },
+      "source": "./plugins/dev-agents",
+      "category": "agents",
+      "tags": ["agents", "specialists", "development"]
+    }
+  ]
+}
